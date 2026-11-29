@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowLeft } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Bomie AI — Investor Pitch Deck',
@@ -31,14 +33,28 @@ function BomieMark() {
 export default function InvestorDeckPage() {
   return (
     <main className="min-h-screen bg-[#e9e4f5] px-4 py-8 sm:px-8 sm:py-12 print:bg-white print:p-0">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 print:gap-0">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 print:gap-0">
+        {/* Top-Left Back to Homepage Button */}
+        <div className="flex items-center justify-between print:hidden">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-violet-200/80 bg-white/90 px-4 py-2 text-xs font-semibold text-[#161224] shadow-sm transition hover:border-violet-400 hover:bg-white hover:text-violet-800"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Home</span>
+          </Link>
+        </div>
+
         {/* SLIDE 1 */}
         <section className="relative flex min-h-[540px] flex-col justify-between overflow-hidden rounded-3xl bg-[#f7f4ff] bg-[radial-gradient(circle_at_86%_14%,rgba(217,70,239,0.13),transparent_44%),radial-gradient(circle_at_10%_88%,rgba(124,58,237,0.12),transparent_44%)] p-6 sm:p-12 lg:p-14 text-[#161224] shadow-2xl shadow-violet-950/15 print:break-after-page print:rounded-none print:shadow-none">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight">
+            <Link
+              href="/"
+              className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight transition hover:opacity-85"
+            >
               <BomieMark />
               <span>bomie.ai</span>
-            </div>
+            </Link>
             <span className="rounded-full border border-violet-300/60 bg-white/85 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-violet-800">
               01 / 03 · THE AI COMMERCE OS
             </span>
@@ -105,17 +121,22 @@ export default function InvestorDeckPage() {
             </div>
           </div>
 
-          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl sm:rounded-full border border-violet-200 bg-white px-5 py-3 text-xs sm:text-[13px]">
-            <span>
+          <Link
+            href="/why-bomie/stories/founder"
+            className="group mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-2xl sm:rounded-full border border-violet-200 bg-white px-5 py-3 text-xs sm:text-[13px] transition hover:border-violet-400 hover:shadow-md"
+          >
+            <span className="group-hover:text-violet-900">
               <strong>Lucian Wang</strong> · Solo Founder &amp; CEO
             </span>
-            <span className="font-semibold text-violet-800">
-              Ex-TikTok Governance (350K+ Sellers) · Cross-Border Supply Chain · Babson MBA · MSc CS · Cambridge
+            <span className="font-semibold text-violet-800 underline decoration-violet-300 underline-offset-4 group-hover:decoration-violet-600">
+              Ex-TikTok Governance (350K+ Sellers) · Cross-Border Supply Chain · Babson MBA · MSc CS · Cambridge →
             </span>
-          </div>
+          </Link>
 
           <div className="mt-6 flex items-center justify-between border-t border-violet-300/35 pt-3.5 font-mono text-[11px] text-[#161224]/60">
-            <span>bomie.ai</span>
+            <Link href="/" className="hover:text-violet-800 hover:underline">
+              bomie.ai
+            </Link>
             <span>INVESTOR DECK · SLIDE 1</span>
           </div>
         </section>
@@ -123,10 +144,13 @@ export default function InvestorDeckPage() {
         {/* SLIDE 2 */}
         <section className="relative flex min-h-[540px] flex-col justify-between overflow-hidden rounded-3xl bg-[#0b0717] bg-[radial-gradient(circle_at_80%_18%,rgba(217,70,239,0.24),transparent_46%),radial-gradient(circle_at_18%_82%,rgba(91,33,182,0.30),transparent_48%)] p-6 sm:p-12 lg:p-14 text-[#f7f4ff] shadow-2xl shadow-violet-950/25 print:break-after-page print:rounded-none print:shadow-none">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight">
+            <Link
+              href="/commerce-os"
+              className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight transition hover:opacity-85"
+            >
               <BomieMark />
               <span>bomie.ai/commerce-os</span>
-            </div>
+            </Link>
             <span className="rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-amber-200">
               02 / 03 · PRODUCT &amp; TRACTION
             </span>
@@ -173,16 +197,23 @@ export default function InvestorDeckPage() {
               <div className="text-4xl font-black text-emerald-300">20</div>
               <div className="mt-1 text-xs text-slate-300">Active U.S. Pilot Users</div>
             </div>
-            <div className="border-t border-white/15 pt-4">
+            <Link
+              href="/commerce-os"
+              className="group border-t border-white/15 pt-4 transition hover:border-amber-300/50"
+            >
               <div className="bg-gradient-to-r from-violet-300 via-fuchsia-300 to-amber-200 bg-clip-text text-4xl font-black text-transparent">
                 Live
               </div>
-              <div className="mt-1 text-xs text-slate-300">Merchant &amp; Creator OS Deployed</div>
-            </div>
+              <div className="mt-1 text-xs text-slate-300 group-hover:text-white group-hover:underline">
+                Merchant &amp; Creator OS Deployed →
+              </div>
+            </Link>
           </div>
 
           <div className="mt-8 flex items-center justify-between border-t border-white/15 pt-3.5 font-mono text-[11px] text-white/60">
-            <span>bomie.ai</span>
+            <Link href="/" className="hover:text-white hover:underline">
+              bomie.ai
+            </Link>
             <span>INVESTOR DECK · SLIDE 2</span>
           </div>
         </section>
@@ -190,10 +221,13 @@ export default function InvestorDeckPage() {
         {/* SLIDE 3 */}
         <section className="relative flex min-h-[540px] flex-col justify-between overflow-hidden rounded-3xl bg-[#f7f4ff] bg-[radial-gradient(circle_at_86%_14%,rgba(217,70,239,0.13),transparent_44%),radial-gradient(circle_at_10%_88%,rgba(124,58,237,0.12),transparent_44%)] p-6 sm:p-12 lg:p-14 text-[#161224] shadow-2xl shadow-violet-950/15 print:rounded-none print:shadow-none">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 text-lg font-extrabold tracking-tight">
+            <Link
+              href="/"
+              className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight transition hover:opacity-85"
+            >
               <BomieMark />
               <span>bomie.ai</span>
-            </div>
+            </Link>
             <span className="rounded-full border border-violet-300/60 bg-white/85 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-violet-800">
               03 / 03 · MARKET &amp; MILESTONE
             </span>
@@ -229,7 +263,17 @@ export default function InvestorDeckPage() {
                 </div>
                 <div>
                   <div className="mb-1.5 flex justify-between text-xs font-bold">
-                    <span>1% Beachhead (SF · LA · SEA · Vegas)</span>
+                    <span>
+                      1% Beachhead (
+                      <Link href="/stories/sf" className="underline decoration-amber-400/70 hover:text-violet-700">SF</Link>
+                      {' · '}
+                      <Link href="/stories/la" className="underline decoration-amber-400/70 hover:text-violet-700">LA</Link>
+                      {' · '}
+                      <Link href="/stories/seattle" className="underline decoration-amber-400/70 hover:text-violet-700">SEA</Link>
+                      {' · '}
+                      <Link href="/stories/vegas" className="underline decoration-amber-400/70 hover:text-violet-700">Vegas</Link>
+                      )
+                    </span>
                     <span className="text-amber-600">$111M GMV</span>
                   </div>
                   <div className="h-3.5 w-full overflow-hidden rounded-full bg-slate-200">
@@ -263,14 +307,26 @@ export default function InvestorDeckPage() {
                   ✓ Stripe Escrow Moat
                 </span>
               </div>
-              <div className="border-t border-white/15 pt-3.5 font-mono text-xs text-violet-200">
-                lucian.wang@bomie.ai · bomie.ai
+              <div className="flex flex-wrap items-center gap-3 border-t border-white/15 pt-3.5 font-mono text-xs text-violet-200">
+                <a href="mailto:lucian.wang@bomie.ai" className="hover:text-white hover:underline">
+                  lucian.wang@bomie.ai
+                </a>
+                <span>·</span>
+                <Link href="/" className="hover:text-white hover:underline">
+                  bomie.ai
+                </Link>
+                <span>·</span>
+                <Link href="/team" className="hover:text-white hover:underline">
+                  Team &amp; Leadership
+                </Link>
               </div>
             </div>
           </div>
 
           <div className="mt-6 flex items-center justify-between border-t border-violet-300/35 pt-3.5 font-mono text-[11px] text-[#161224]/60">
-            <span>bomie.ai</span>
+            <Link href="/" className="hover:text-violet-800 hover:underline">
+              bomie.ai
+            </Link>
             <span>INVESTOR DECK · SLIDE 3</span>
           </div>
         </section>
