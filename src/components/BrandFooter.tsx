@@ -96,34 +96,8 @@ export default function BrandFooter() {
   return (
     <footer className="border-t border-violet-200/80 bg-white/60 pt-12 pb-24 lg:pb-16 text-sm text-slate-600">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        {/* Pokee-Style Centered Technology Partners Bar */}
-        <div className="mb-12 border-b border-violet-200/70 pb-10">
-          <div className="mx-auto max-w-3xl text-center space-y-6">
-            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
-              Technology Partners
-            </div>
-            <div className="space-y-5">
-              {partnerRows.map((row, rowIdx) => (
-                <div
-                  key={rowIdx}
-                  className="flex flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-4"
-                >
-                  {row.map((partner) => (
-                    <div
-                      key={partner.name}
-                      aria-label={partner.name}
-                      className="inline-flex items-center justify-center opacity-90 transition hover:opacity-100"
-                    >
-                      {partner.wordmark}
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:pr-48">
+        {/* 1. Primary Brand + Sitemap Navigation Columns */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2 space-y-3">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-[#5b21b6] via-[#d946ef] to-[#fbbf24]">
@@ -233,9 +207,39 @@ export default function BrandFooter() {
           </div>
         </div>
 
-        {/* Stripe-style Industry Insights Email Capture */}
-        <div className="mt-12 border-t border-violet-200/70 pt-8 pb-8">
-          <FooterInsightsForm />
+        {/* 2. Balanced 2-Column Band: Industry Insights Email Capture (Left) + Technology Partners (Right) */}
+        <div className="mt-12 border-t border-violet-200/70 pt-10 pb-10">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <FooterInsightsForm />
+            </div>
+
+            <div className="lg:col-span-7 lg:border-l lg:border-violet-200/70 lg:pl-12">
+              <div className="text-center space-y-5">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
+                  Technology Partners
+                </div>
+                <div className="space-y-4">
+                  {partnerRows.map((row, rowIdx) => (
+                    <div
+                      key={rowIdx}
+                      className="flex flex-wrap items-center justify-center gap-x-8 sm:gap-x-12 gap-y-4"
+                    >
+                      {row.map((partner) => (
+                        <div
+                          key={partner.name}
+                          aria-label={partner.name}
+                          className="inline-flex items-center justify-center opacity-90 transition hover:opacity-100"
+                        >
+                          {partner.wordmark}
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Stripe-style Bottom Locale + Legal Entity Row */}
