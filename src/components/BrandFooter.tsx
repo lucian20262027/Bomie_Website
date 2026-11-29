@@ -2,112 +2,121 @@ import Link from 'next/link';
 import { Globe } from 'lucide-react';
 import FooterInsightsForm from './FooterInsightsForm';
 
-const infraRails = [
-  {
-    name: 'Google Gemini',
-    miniIcon: (
-      <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4 shrink-0" aria-hidden="true">
-        <defs>
-          <linearGradient id="bomieGeminiGradMini" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1C7EFF" />
-            <stop offset="55%" stopColor="#8E75FF" />
-            <stop offset="100%" stopColor="#D96570" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z"
-          fill="url(#bomieGeminiGradMini)"
-        />
-      </svg>
-    ),
-  },
-  {
-    name: 'Google Cloud',
-    miniIcon: (
-      <svg viewBox="0 0 28 22" fill="none" className="h-4 w-4.5 shrink-0" aria-hidden="true">
-        <path
-          d="M21.4 9.5C20.5 6.2 17.5 3.8 13.9 3.8C10.9 3.8 8.3 5.5 7 8C4.3 8.4 2.2 10.7 2.2 13.5C2.2 16.6 4.7 19.1 7.8 19.1H21C23.7 19.1 25.8 17 25.8 14.3C25.8 11.8 23.9 9.8 21.4 9.5Z"
-          stroke="#4285F4"
-          strokeWidth="2.6"
-          strokeLinejoin="round"
-        />
-        <path d="M7.8 19.1C4.7 19.1 2.2 16.6 2.2 13.5C2.2 10.7 4.3 8.4 7 8" stroke="#EA4335" strokeWidth="2.6" strokeLinecap="round" />
-        <path d="M7 8C8.3 5.5 10.9 3.8 13.9 3.8C16.1 3.8 18.1 4.7 19.5 6.2" stroke="#FBBC05" strokeWidth="2.6" strokeLinecap="round" />
-        <path d="M12.5 19.1H21C23.7 19.1 25.8 17 25.8 14.3" stroke="#34A853" strokeWidth="2.6" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
-    name: 'AWS',
-    miniIcon: (
-      <div className="flex h-5 w-5 shrink-0 flex-col items-center justify-center rounded bg-slate-900 text-white">
-        <span className="text-[7px] font-black leading-none">aws</span>
-        <svg viewBox="0 0 36 10" fill="none" className="mt-0.5 h-1 w-3.5" aria-hidden="true">
-          <path d="M2 2.5C11 8.5 23 8.5 32 3" stroke="#FF9900" strokeWidth="3" strokeLinecap="round" />
-        </svg>
-      </div>
-    ),
-  },
-  {
-    name: 'Microsoft Azure',
-    miniIcon: (
-      <svg viewBox="0 0 20 20" fill="none" className="h-4 w-4 shrink-0" aria-hidden="true">
-        <rect x="2" y="2" width="7.2" height="7.2" rx="1" fill="#F25022" />
-        <rect x="10.8" y="2" width="7.2" height="7.2" rx="1" fill="#7FBA00" />
-        <rect x="2" y="10.8" width="7.2" height="7.2" rx="1" fill="#00A4EF" />
-        <rect x="10.8" y="10.8" width="7.2" height="7.2" rx="1" fill="#FFB900" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Mercury',
-    miniIcon: (
-      <svg viewBox="0 0 24 24" fill="none" className="h-4.5 w-4.5 shrink-0 text-[#272A37]" aria-hidden="true">
-        <circle cx="12" cy="12" r="9.5" stroke="currentColor" strokeWidth="1.5" />
-        <circle cx="12" cy="12" r="2.7" stroke="currentColor" strokeWidth="1.4" />
-        {[0, 90, 180, 270].map((deg) => (
-          <g key={deg} transform={`rotate(${deg} 12 12)`}>
+const partnerRows = [
+  [
+    {
+      name: 'Google Gemini',
+      wordmark: (
+        <span className="inline-flex items-center gap-2">
+          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5 shrink-0" aria-hidden="true">
+            <defs>
+              <linearGradient id="bomieGeminiGradMini" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#1C7EFF" />
+                <stop offset="55%" stopColor="#8E75FF" />
+                <stop offset="100%" stopColor="#D96570" />
+              </linearGradient>
+            </defs>
             <path
-              d="M12 2.5C14.8 2.5 16.5 4.8 14.9 7.2C13.8 8.8 11.5 9.3 10.1 8.1C8.8 7 9.1 4.8 11.2 4.5"
-              stroke="currentColor"
-              strokeWidth="1.35"
-              strokeLinecap="round"
+              d="M12 2C12.7 7.1 16.9 11.3 22 12C16.9 12.7 12.7 16.9 12 22C11.3 16.9 7.1 12.7 2 12C7.1 11.3 11.3 7.1 12 2Z"
+              fill="url(#bomieGeminiGradMini)"
             />
-          </g>
-        ))}
-      </svg>
-    ),
-  },
-  {
-    name: 'Stripe',
-    miniIcon: (
-      <div className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded bg-[#635BFF] text-white">
-        <span className="text-[10px] font-black leading-none">S</span>
-      </div>
-    ),
-  },
+          </svg>
+          <span className="text-[15px] font-semibold tracking-tight text-slate-800">Google Gemini</span>
+        </span>
+      ),
+    },
+    {
+      name: 'Google Cloud',
+      wordmark: (
+        <span className="inline-flex items-center gap-2">
+          <svg viewBox="0 0 28 22" fill="none" className="h-5 w-6 shrink-0" aria-hidden="true">
+            <path
+              d="M21.4 9.5C20.5 6.2 17.5 3.8 13.9 3.8C10.9 3.8 8.3 5.5 7 8C4.3 8.4 2.2 10.7 2.2 13.5C2.2 16.6 4.7 19.1 7.8 19.1H21C23.7 19.1 25.8 17 25.8 14.3C25.8 11.8 23.9 9.8 21.4 9.5Z"
+              stroke="#4285F4"
+              strokeWidth="2.6"
+              strokeLinejoin="round"
+            />
+            <path d="M7.8 19.1C4.7 19.1 2.2 16.6 2.2 13.5C2.2 10.7 4.3 8.4 7 8" stroke="#EA4335" strokeWidth="2.6" strokeLinecap="round" />
+            <path d="M7 8C8.3 5.5 10.9 3.8 13.9 3.8C16.1 3.8 18.1 4.7 19.5 6.2" stroke="#FBBC05" strokeWidth="2.6" strokeLinecap="round" />
+            <path d="M12.5 19.1H21C23.7 19.1 25.8 17 25.8 14.3" stroke="#34A853" strokeWidth="2.6" strokeLinecap="round" />
+          </svg>
+          <span className="text-[15px] font-semibold tracking-tight text-slate-600">Google Cloud</span>
+        </span>
+      ),
+    },
+    {
+      name: 'AWS',
+      wordmark: (
+        <span className="inline-flex flex-col items-center leading-none">
+          <span className="text-[17px] font-extrabold tracking-tight text-slate-900">aws</span>
+          <svg viewBox="0 0 36 10" fill="none" className="-mt-0.5 h-2 w-8" aria-hidden="true">
+            <path d="M3 2.5C12 8.2 23 8.2 32 3" stroke="#FF9900" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M29 2.2L33 2.8L31.2 6.2" stroke="#FF9900" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
+      ),
+    },
+  ],
+  [
+    {
+      name: 'Cloudflare',
+      wordmark: (
+        <span className="inline-flex items-center gap-2">
+          <svg viewBox="0 0 32 18" fill="none" className="h-4.5 w-7 shrink-0" aria-hidden="true">
+            <path
+              d="M23.5 15.5H6.5C3.9 15.5 2 13.7 2 11.4C2 9.4 3.5 7.7 5.5 7.4C6.4 4.2 9.4 2 13 2C16.9 2 20.1 4.8 20.7 8.4C21.3 8.1 22 8 22.8 8C25.7 8 28 10.1 28 12.7C28 14.3 26.2 15.5 23.5 15.5Z"
+              fill="#F38020"
+            />
+          </svg>
+          <span className="text-[13px] font-extrabold tracking-[0.08em] text-slate-800">CLOUDFLARE</span>
+        </span>
+      ),
+    },
+    {
+      name: 'Vercel',
+      wordmark: (
+        <span className="inline-flex items-center gap-2">
+          <svg viewBox="0 0 24 20" fill="none" className="h-4 w-4.5 shrink-0" aria-hidden="true">
+            <path d="M12 1L23 19H1L12 1Z" fill="#0F172A" />
+          </svg>
+          <span className="text-[15px] font-bold tracking-tight text-slate-900">Vercel</span>
+        </span>
+      ),
+    },
+    {
+      name: 'Stripe',
+      wordmark: (
+        <span className="text-[19px] font-black tracking-tight text-[#635BFF]">stripe</span>
+      ),
+    },
+  ],
 ];
 
 export default function BrandFooter() {
   return (
     <footer className="border-t border-violet-200/80 bg-white/60 pt-12 pb-24 lg:pb-16 text-sm text-slate-600">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        {/* Minimalist Borderless Infrastructure Trust Bar */}
-        <div className="mb-12 border-b border-violet-200/70 pb-9">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-violet-700/80 shrink-0">
-              Infrastructure Partners
-            </span>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-              {infraRails.map((rail) => (
+        {/* Pokee-Style Centered Technology Partners Bar */}
+        <div className="mb-12 border-b border-violet-200/70 pb-10">
+          <div className="mx-auto max-w-3xl text-center space-y-6">
+            <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-slate-500">
+              Technology Partners
+            </div>
+            <div className="space-y-5">
+              {partnerRows.map((row, rowIdx) => (
                 <div
-                  key={rail.name}
-                  className="inline-flex items-center gap-2 text-[#161224]/80 transition hover:text-[#161224]"
+                  key={rowIdx}
+                  className="flex flex-wrap items-center justify-center gap-x-10 sm:gap-x-14 gap-y-4"
                 >
-                  {rail.miniIcon}
-                  <span className="text-xs sm:text-[13px] font-semibold tracking-tight whitespace-nowrap">
-                    {rail.name}
-                  </span>
+                  {row.map((partner) => (
+                    <div
+                      key={partner.name}
+                      aria-label={partner.name}
+                      className="inline-flex items-center justify-center opacity-90 transition hover:opacity-100"
+                    >
+                      {partner.wordmark}
+                    </div>
+                  ))}
                 </div>
               ))}
             </div>
