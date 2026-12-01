@@ -623,7 +623,7 @@ export default function HomeClient() {
               className="group inline-flex items-center gap-1.5 font-medium text-white/90 transition hover:text-white"
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300" />
-              <span className="font-bold text-amber-200">Holiday &amp; New Year Season:</span>
+              <span className="font-bold text-amber-200">Christmas &amp; New Year Season:</span>
               <span className="hidden sm:inline">
                 Let your neighborhood boom your business — launch with $0 platform fee
               </span>
