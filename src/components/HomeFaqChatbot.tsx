@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Send, X } from 'lucide-react';
+import { ArrowRight, Bot, Send, X } from 'lucide-react';
 
 interface HomeFaqChatbotProps {
   isOpen: boolean;
@@ -166,6 +167,8 @@ export default function HomeFaqChatbot({
   onJumpToOsStage,
 }: HomeFaqChatbotProps) {
   const [isChatHovered, setIsChatHovered] = useState<boolean>(false);
+  const [show2027Bubble, setShow2027Bubble] = useState<boolean>(false);
+  const [dismissed2027, setDismissed2027] = useState<boolean>(false);
   const [chatInput, setChatInput] = useState<string>('');
   const [isBotTyping, setIsBotTyping] = useState<boolean>(false);
   const chatScrollRef = useRef<HTMLDivElement | null>(null);
@@ -190,6 +193,18 @@ export default function HomeFaqChatbot({
       chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight;
     }
   }, [chatMessages, isBotTyping, isOpen]);
+
+  // Proactive 2027 Annual Plan speech bubble 2.5s after page load
+  useEffect(() => {
+    if (isOpen || dismissed2027) {
+      setShow2027Bubble(false);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setShow2027Bubble(true);
+    }, 2500);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, dismissed2027]);
 
   // Auto-collapse chatbot after 4 seconds of inactivity (pause while hovered or typing)
   useEffect(() => {
@@ -404,6 +419,51 @@ export default function HomeFaqChatbot({
                 <Send className="h-3.5 w-3.5" />
               </button>
             </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Proactive 2027 Annual Growth Plan Bubble */}
+      <AnimatePresence>
+        {show2027Bubble && !isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.94 }}
+            transition={{ duration: 0.25 }}
+            className="relative w-[calc(100vw-2.5rem)] max-w-[320px] rounded-2xl border border-violet-200/90 bg-white/95 p-4 shadow-2xl shadow-violet-950/15 backdrop-blur-xl"
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setShow2027Bubble(false);
+                setDismissed2027(true);
+              }}
+              aria-label="Dismiss 2027 plan prompt"
+              className="absolute right-2.5 top-2.5 rounded-md p-1 text-slate-400 transition hover:bg-violet-50 hover:text-[#161224] cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+
+            <div className="pr-5">
+              <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-violet-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                <span>2027 Annual Plan</span>
+              </div>
+              <div className="mt-1 text-sm font-extrabold text-[#161224]">
+                Ready to boom in 2027?
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+                Partner with Bomie AI to map out your full-year 2027 creator &amp; seasonal promo calendar — from Q1 launch to holiday peaks.
+              </p>
+              <Link
+                href="/2027"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#d946ef] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:opacity-95"
+              >
+                <span>Plan My 2027</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
