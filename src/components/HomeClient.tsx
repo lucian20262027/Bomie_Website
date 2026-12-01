@@ -620,9 +620,22 @@ export default function HomeClient() {
           <div className="mx-auto flex max-w-[1440px] items-center justify-center px-10 py-2 text-center text-[11px] sm:text-xs">
             <Link
               href="/commerce-os"
-              className="group inline-flex items-center gap-1.5 font-medium text-white/90 transition hover:text-white"
+              className="group inline-flex items-center gap-2 font-medium text-white/90 transition hover:text-white"
             >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+              <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] bg-gradient-to-tr from-[#5b21b6] via-[#d946ef] to-[#fbbf24] shadow-xs">
+                <svg viewBox="0 0 512 512" fill="none" className="h-2.5 w-2.5">
+                  <path
+                    fill="#ffffff"
+                    fillRule="evenodd"
+                    clipRule="evenodd"
+                    d="M140 124C140 112.954 148.954 104 160 104H268C321.019 104 360 137.565 360 184C360 214.12 343.39 239.47 317.88 251.42C350.69 263.74 372 292.69 372 330C372 381.915 329.915 416 272 416H160C148.954 416 140 407.046 140 396V124ZM204 162V228H260C281.539 228 296 214.569 296 195C296 175.431 281.539 162 260 162H204ZM204 282V356H268C292.301 356 308 341.673 308 319C308 296.327 292.301 282 268 282H204Z"
+                  />
+                  <path
+                    fill="#fef08a"
+                    d="M396 76C399.5 103.5 412.5 116.5 440 120C412.5 123.5 399.5 136.5 396 164C392.5 136.5 379.5 123.5 352 120C379.5 116.5 392.5 103.5 396 76Z"
+                  />
+                </svg>
+              </span>
               <span className="font-bold text-amber-200">Christmas &amp; New Year Season:</span>
               <span className="hidden sm:inline">
                 Let your neighborhood boom your business — launch with $0 platform fee
