@@ -178,6 +178,7 @@ export default function HomeClient() {
   const [demoTurnstileToken, setDemoTurnstileToken] = useState<string>('');
   const [loginRole, setLoginRole] = useState<'merchant' | 'creator'>('merchant');
   const [isSandHero, setIsSandHero] = useState(false);
+  const [showHolidayBanner, setShowHolidayBanner] = useState(true);
   const [openNavMenu, setOpenNavMenu] = useState<'os' | 'stories' | 'why' | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
   const [selectedCity, setSelectedCity] = useState<CulturalHubId>('sf');
@@ -613,6 +614,36 @@ export default function HomeClient() {
 
   return (
     <div className="min-h-screen overflow-x-clip bg-[#f7f4ff] text-[#161224] selection:bg-violet-600 selection:text-white">
+      {/* Top Holiday & New Year Season Announcement Banner (Dismissible) */}
+      {showHolidayBanner && !isSandHero && (
+        <div className="relative z-50 bg-gradient-to-r from-[#161224] via-[#271745] to-[#161224] text-white border-b border-violet-400/20">
+          <div className="mx-auto flex max-w-[1440px] items-center justify-center px-10 py-2 text-center text-[11px] sm:text-xs">
+            <Link
+              href="/commerce-os"
+              className="group inline-flex items-center gap-1.5 font-medium text-white/90 transition hover:text-white"
+            >
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-amber-300" />
+              <span className="font-bold text-amber-200">Holiday &amp; New Year Season:</span>
+              <span className="hidden sm:inline">
+                Let your neighborhood boom your business — launch with $0 platform fee
+              </span>
+              <span className="sm:hidden">
+                Boom your business with $0 platform fee
+              </span>
+              <ArrowRight className="h-3 w-3 shrink-0 text-amber-200 transition-transform group-hover:translate-x-0.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setShowHolidayBanner(false)}
+              aria-label="Dismiss holiday banner"
+              className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 rounded-md p-1 text-white/60 transition hover:bg-white/10 hover:text-white cursor-pointer"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Sticky Soft Lavender Glass Navbar */}
       <motion.header
         initial={{ y: -20, opacity: 0 }}
