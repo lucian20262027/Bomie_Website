@@ -54,3 +54,21 @@ body {
   background-size: 240% 100%;
   animation: shimmerSweep 4.4s ease-in-out infinite;
 }
+
+/* Hide Google Translate injected banner & tooltips while keeping full-site translation active */
+.goog-te-banner-frame.skiptranslate,
+iframe.skiptranslate,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-spinner-pos {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+font[style] {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}

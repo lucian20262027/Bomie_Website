@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import HeaderBookDemo from './HeaderBookDemo';
+import LanguageSwitcher from './LanguageSwitcher';
 
 interface EditorialHeaderProps {
   activeNav?: 'mission' | 'founder' | 'research' | 'legal';
@@ -81,7 +82,7 @@ export function EditorialFooter() {
   return (
     <footer className="border-t border-[#161224]/12 bg-[#f7f4ff] print:hidden">
       <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row items-center justify-between gap-4 px-6 sm:px-10 py-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[#161224]/60">
-        <span>© 2026 BOMIE AI · SAN FRANCISCO</span>
+        <span className="notranslate">© 2026 BOMIE AI · SAN FRANCISCO</span>
         <div className="flex flex-wrap items-center gap-6">
           <Link href="/why-bomie/stories" className="hover:text-[#161224]">
             MISSION &amp; FOUNDER
@@ -100,6 +101,7 @@ export function EditorialFooter() {
           </Link>
         </div>
         <div className="flex items-center gap-5">
+          <LanguageSwitcher variant="compact" />
           <a
             href="https://www.linkedin.com/in/lucianwang18"
             target="_blank"

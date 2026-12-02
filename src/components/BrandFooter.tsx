@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { Globe } from 'lucide-react';
 import FooterInsightsForm from './FooterInsightsForm';
+import LanguageSwitcher from './LanguageSwitcher';
 
 const partnerRows = [
   [
@@ -301,12 +301,11 @@ export default function BrandFooter() {
         </div>
 
         {/* Stripe-style Bottom Locale + Legal Entity Row */}
-        <div className="border-t border-violet-200/70 pt-6 flex flex-col gap-2 text-xs">
-          <div className="inline-flex items-center gap-2 font-semibold text-violet-700">
-            <Globe className="h-4 w-4" />
-            <span>United States (English)</span>
+        <div className="border-t border-violet-200/70 pt-6 flex flex-col gap-3 text-xs">
+          <div>
+            <LanguageSwitcher />
           </div>
-          <div className="font-medium text-slate-600">
+          <div className="notranslate font-medium text-slate-600">
             © 2026 BOMIES LLC.
           </div>
         </div>
