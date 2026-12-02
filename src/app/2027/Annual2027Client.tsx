@@ -120,12 +120,12 @@ export default function Annual2027Client() {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="relative z-10 text-center"
+              className="relative z-10 w-full text-center"
             >
-              <div className="text-[clamp(4.25rem,17vw,14.5rem)] font-black leading-[0.86] tracking-[-0.045em] text-[#161224]">
+              <div className="text-[clamp(4.75rem,23vw,20rem)] font-black leading-[0.82] tracking-[-0.05em] text-[#161224]">
                 2027,
               </div>
-              <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.25rem,13.5vw,11.5rem)] font-black leading-[0.9] tracking-[-0.04em] text-transparent">
+              <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.35rem,17vw,15.5rem)] font-black leading-[0.88] tracking-[-0.045em] text-transparent">
                 LET&apos;S WIN
               </div>
             </motion.div>
