@@ -170,42 +170,37 @@ export default function FounderProfileClient() {
             {/* Right Editorial Manifesto Column */}
             <div className="flex flex-col justify-start px-6 py-8 sm:px-12 lg:px-16 lg:py-10">
               <div className="mx-auto w-full max-w-lg space-y-6">
-                <div className="flex items-start gap-4">
-                  <span className={`mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-[10px] ${p.badge}`}>
-                    01
-                  </span>
-                  <h1 className={`text-[22px] sm:text-[25px] font-medium leading-[1.32] tracking-[-0.015em] ${p.ink}`}>
-                    Lucian Wang — Founder &amp; CEO building autonomous AI infrastructure
-                    for Main Street.
-                  </h1>
-                </div>
+                <h1 className={`text-[22px] sm:text-[25px] font-medium leading-[1.32] tracking-[-0.015em] ${p.ink}`}>
+                  Lucian Wang — Founder &amp; CEO building autonomous AI infrastructure
+                  for Main Street.
+                </h1>
 
-                <div className={`pl-10 sm:pl-16 space-y-4 text-[15px] leading-[1.65] ${p.prose}`}>
+                <div className={`space-y-4 text-[15px] leading-[1.65] ${p.prose}`}>
                   <p>
-                    Lucian is a repeat founder and entrepreneur who built a cross-border
-                    supply-chain venture across multiple cities and advised SMBs on
-                    go-to-market and growth at a consulting firm. Having lived the daily
-                    pressure of a business owner firsthand, he builds Bomie AI for Main
+                    Lucian is a repeat founder and entrepreneur. He previously built a
+                    cross-border supply chain venture and advised SMBs on go-to-market
+                    and growth at a consulting firm. Having experienced the day-to-day
+                    pressures of business ownership, he created Bomie AI for Main
                     Street operators.
                   </p>
                   <p>
-                    He honed his ability to help small businesses scale through an MBA at
-                    the world&apos;s #1 entrepreneurship program at Babson College, as well
-                    as an MSc in Computer Science from London and International Relations
-                    studies at the University of Cambridge. At TikTok, Lucian brought those
-                    lessons to sellers and creators across the US, Mexico, Brazil, and
-                    Southeast Asia—turning authentic local storytelling into measurable
-                    revenue across 350K+ weekly active sellers.
+                    He sharpened his scaling expertise through the world&apos;s top
+                    entrepreneurship MBA program at Babson College, an MSc in Computer
+                    Science from London, and International Relations studies at the
+                    University of Cambridge. At TikTok, he supported sellers and
+                    creators across the Americas and Asia, turning authentic local
+                    storytelling into measurable revenue for over 350,000 weekly
+                    active sellers.
                   </p>
                   <p className={p.proseStrong}>
-                    Academically and practically, Lucian believes local businesses and
-                    local creators are the strongest engine to empower neighborhood
-                    communities, drive nationwide—and even global—economic vitality, and
-                    keep people genuinely connected in this fast-changing era.
+                    Lucian believes local businesses and local creators are the
+                    strongest engine to empower neighborhood communities, drive
+                    nationwide—and even global—economic vitality, and keep people
+                    genuinely connected in this fast-changing era.
                   </p>
                 </div>
 
-                <div className="pl-10 sm:pl-16 space-y-7 pt-2">
+                <div className="space-y-7 pt-2">
                   <div className="flex items-center gap-3.5">
                     <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${p.dotBg}`} />
                     <h2 className={`text-[17px] sm:text-[19px] font-medium tracking-[-0.01em] ${p.ink}`}>
