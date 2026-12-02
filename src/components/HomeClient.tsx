@@ -173,6 +173,7 @@ export default function HomeClient() {
   const [demoHandle, setDemoHandle] = useState<string>('');
   const [demoCity, setDemoCity] = useState<string>('');
   const [isSubmittingDemo, setIsSubmittingDemo] = useState<boolean>(false);
+  const [demoIntent, setDemoIntent] = useState<'demo' | '2027'>('demo');
   const [demoLeadId, setDemoLeadId] = useState<string>('');
   const [demoError, setDemoError] = useState<string>('');
   const [demoTurnstileToken, setDemoTurnstileToken] = useState<string>('');
@@ -221,7 +222,7 @@ export default function HomeClient() {
           email: demoEmail,
           phone: demoPhone,
           preferredContact: demoPreferredContact,
-          handle: demoHandle,
+          handle: demoIntent === '2027' ? `[2027 Strategic Plan] ${demoHandle}` : demoHandle,
           city: demoCity,
           turnstileToken: demoTurnstileToken,
         }),
@@ -898,15 +899,12 @@ export default function HomeClient() {
                       <Link
                         href="/2027"
                         onClick={() => setOpenNavMenu(null)}
-                        className="col-span-2 mt-1 flex w-full items-center justify-between rounded-xl border border-violet-200/80 bg-gradient-to-r from-violet-50 via-fuchsia-50/60 to-amber-50/60 px-3.5 py-2.5 text-left transition hover:border-violet-400"
+                        className="col-span-2 mt-1 flex w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#161224] via-[#3b0764] to-[#5b21b6] px-3.5 py-2.5 text-left text-white shadow-sm transition hover:opacity-95"
                       >
-                        <div className="flex items-center gap-2">
-                          <Sparkles className="h-3.5 w-3.5 shrink-0 text-violet-700" />
-                          <span className="text-xs font-bold text-violet-950">
-                            Your 2027 Strategic Plan with Bomie
-                          </span>
-                        </div>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-violet-700" />
+                        <span className="text-xs font-bold">
+                          Your 2027 Strategic Plan with Bomie
+                        </span>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-amber-300" />
                       </Link>
                     </div>
                   </motion.div>
@@ -1012,10 +1010,10 @@ export default function HomeClient() {
                   <Link
                     href="/2027"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between rounded-xl border border-violet-200 bg-gradient-to-r from-violet-50 to-fuchsia-50/70 px-3.5 py-2.5 text-xs font-bold text-violet-950 shadow-xs"
+                    className="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#161224] via-[#3b0764] to-[#5b21b6] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm"
                   >
                     <span>Your 2027 Strategic Plan with Bomie</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-violet-700" />
+                    <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
                   </Link>
                 </div>
 
@@ -1835,20 +1833,26 @@ export default function HomeClient() {
 
                     <button
                       type="submit"
+                      onClick={() => setDemoIntent('demo')}
                       disabled={isSubmittingDemo}
-                      className="w-full rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#d946ef] py-3 text-sm font-bold text-white shadow-lg shadow-violet-600/20 transition hover:opacity-95 disabled:opacity-50 cursor-pointer"
+                      className="w-full rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 py-3 text-sm font-bold text-white shadow-md shadow-violet-500/20 transition hover:opacity-95 disabled:opacity-50 cursor-pointer"
                     >
-                      {isSubmittingDemo ? 'Submitting Request...' : 'Schedule My 15-Min Demo'}
+                      {isSubmittingDemo && demoIntent === 'demo' ? 'Submitting Request...' : 'Schedule My 15-Min Demo'}
                     </button>
 
-                    <Link
-                      href="/2027"
-                      onClick={() => setShowDemoModal(false)}
-                      className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50/70 py-2.5 text-xs font-bold text-violet-900 transition hover:border-violet-400 hover:bg-violet-100"
+                    <button
+                      type="submit"
+                      onClick={() => setDemoIntent('2027')}
+                      disabled={isSubmittingDemo}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#161224] py-3 text-sm font-bold text-white shadow-md transition hover:bg-violet-950 disabled:opacity-50 cursor-pointer"
                     >
-                      <span>Join Bomie for Your 2027 Strategic Plan</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                      <span>
+                        {isSubmittingDemo && demoIntent === '2027'
+                          ? 'Joining 2027 Plan...'
+                          : 'Join Bomie for Your 2027 Strategic Plan'}
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-amber-300" />
+                    </button>
                   </div>
                 </form>
               )}

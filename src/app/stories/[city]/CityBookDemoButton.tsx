@@ -13,6 +13,7 @@ export default function CityBookDemoButton({ cityName }: { cityName: string }) {
   const [business, setBusiness] = useState('');
   const [city, setCity] = useState(cityName);
   const [submitting, setSubmitting] = useState(false);
+  const [submitIntent, setSubmitIntent] = useState<'demo' | '2027'>('demo');
   const [errorMsg, setErrorMsg] = useState('');
   const [leadId, setLeadId] = useState('');
 
@@ -29,7 +30,10 @@ export default function CityBookDemoButton({ cityName }: { cityName: string }) {
           email: email.trim(),
           phone: phone.trim(),
           preferredContact,
-          handle: `[City Story · ${cityName}] ${business.trim()}`,
+          handle:
+            submitIntent === '2027'
+              ? `[2027 Strategic Plan · ${cityName}] ${business.trim()}`
+              : `[City Story · ${cityName}] ${business.trim()}`,
           city: city.trim(),
         }),
       });
@@ -214,20 +218,26 @@ export default function CityBookDemoButton({ cityName }: { cityName: string }) {
 
                 <button
                   type="submit"
+                  onClick={() => setSubmitIntent('demo')}
                   disabled={submitting}
-                  className="w-full rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#d946ef] py-3 text-sm font-bold text-white shadow-lg shadow-violet-600/20 transition hover:opacity-95 disabled:opacity-50"
+                  className="w-full rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 py-3 text-sm font-bold text-white shadow-md shadow-violet-500/20 transition hover:opacity-95 disabled:opacity-50 cursor-pointer"
                 >
-                  {submitting ? 'Submitting Request...' : 'Schedule My 15-Min Demo'}
+                  {submitting && submitIntent === 'demo' ? 'Submitting Request...' : 'Schedule My 15-Min Demo'}
                 </button>
 
-                <Link
-                  href="/2027"
-                  onClick={() => setOpen(false)}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50/70 py-2.5 text-xs font-bold text-violet-900 transition hover:border-violet-400 hover:bg-violet-100"
+                <button
+                  type="submit"
+                  onClick={() => setSubmitIntent('2027')}
+                  disabled={submitting}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#161224] py-3 text-sm font-bold text-white shadow-md transition hover:bg-violet-950 disabled:opacity-50 cursor-pointer"
                 >
-                  <span>Join Bomie for Your 2027 Strategic Plan</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+                  <span>
+                    {submitting && submitIntent === '2027'
+                      ? 'Joining 2027 Plan...'
+                      : 'Join Bomie for Your 2027 Strategic Plan'}
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-amber-300" />
+                </button>
               </form>
             )}
           </div>

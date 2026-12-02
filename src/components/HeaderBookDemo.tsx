@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 import TurnstileWidget from './TurnstileWidget';
@@ -23,6 +22,7 @@ export default function HeaderBookDemo() {
   const [error, setError] = useState('');
 
   const [isMounted, setIsMounted] = useState(false);
+  const [submitIntent, setSubmitIntent] = useState<'demo' | '2027'>('demo');
 
   useEffect(() => {
     setIsMounted(true);
@@ -61,7 +61,7 @@ export default function HeaderBookDemo() {
           email: demoEmail,
           phone: demoPhone,
           preferredContact: demoPreferredContact,
-          handle: demoHandle,
+          handle: submitIntent === '2027' ? `[2027 Strategic Plan] ${demoHandle}` : demoHandle,
           city: demoCity,
           turnstileToken: demoTurnstileToken,
         }),
@@ -284,20 +284,26 @@ export default function HeaderBookDemo() {
 
                     <button
                       type="submit"
+                      onClick={() => setSubmitIntent('demo')}
                       disabled={isSubmitting}
-                      className="w-full rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#d946ef] py-3 text-sm font-bold text-white shadow-lg shadow-violet-600/20 transition hover:opacity-95 disabled:opacity-50 cursor-pointer"
+                      className="w-full rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 py-3 text-sm font-bold text-white shadow-md shadow-violet-500/20 transition hover:opacity-95 disabled:opacity-50 cursor-pointer"
                     >
-                      {isSubmitting ? 'Submitting Request...' : 'Schedule My 15-Min Demo'}
+                      {isSubmitting && submitIntent === 'demo' ? 'Submitting Request...' : 'Schedule My 15-Min Demo'}
                     </button>
 
-                    <Link
-                      href="/2027"
-                      onClick={() => setShowModal(false)}
-                      className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50/70 py-2.5 text-xs font-bold text-violet-900 transition hover:border-violet-400 hover:bg-violet-100"
+                    <button
+                      type="submit"
+                      onClick={() => setSubmitIntent('2027')}
+                      disabled={isSubmitting}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#161224] py-3 text-sm font-bold text-white shadow-md transition hover:bg-violet-950 disabled:opacity-50 cursor-pointer"
                     >
-                      <span>Join Bomie for Your 2027 Strategic Plan</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
+                      <span>
+                        {isSubmitting && submitIntent === '2027'
+                          ? 'Joining 2027 Plan...'
+                          : 'Join Bomie for Your 2027 Strategic Plan'}
+                      </span>
+                      <ArrowRight className="h-4 w-4 text-amber-300" />
+                    </button>
                   </div>
                 </form>
               )}

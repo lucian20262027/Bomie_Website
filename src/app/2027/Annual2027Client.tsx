@@ -165,16 +165,10 @@ export default function Annual2027Client() {
                     <span>Test Live Commerce OS</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                  <Link
-                    href="/#pricing"
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#161224]/25 bg-white px-5 py-3 text-xs font-bold text-[#161224] transition hover:border-violet-600 hover:text-violet-800"
-                  >
-                    <span>See $0 MVP Guarantee</span>
-                  </Link>
                   <button
                     type="button"
                     onClick={() => window.dispatchEvent(new Event('open-bomie-demo'))}
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#d946ef] px-5 py-3 text-xs font-bold text-white shadow-md shadow-violet-600/20 transition hover:opacity-95 cursor-pointer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-500 px-5 py-3 text-xs font-bold text-white shadow-md shadow-violet-500/20 transition hover:opacity-95 cursor-pointer"
                   >
                     <span>Join Bomie · Win 2027</span>
                     <ArrowRight className="h-3.5 w-3.5" />
