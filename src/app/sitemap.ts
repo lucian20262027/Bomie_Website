@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/team', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/why-bomie/research', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/why-bomie/research/main-street-creator-commerce-2026', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/security', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/privacy', priority: 0.3, changeFrequency: 'monthly' },
     { path: '/terms', priority: 0.3, changeFrequency: 'monthly' },
   ];
