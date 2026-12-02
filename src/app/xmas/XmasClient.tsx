@@ -110,16 +110,13 @@ export default function XmasClient() {
               transition={{ duration: 0.55, ease: 'easeOut' }}
               className="relative z-10 w-full max-w-[1440px] text-center"
             >
-              <div className="text-[clamp(2.5rem,7.2vw,6.5rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#161224]">
-                THIS
-              </div>
-              <div className="mt-1 sm:mt-1.5 text-[clamp(1.85rem,6.8vw,7.4rem)] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#161224]">
+              <div className="text-[clamp(1.95rem,7.25vw,7.9rem)] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#161224]">
                 CHRISTMAS &amp; NEW YEAR,
               </div>
-              <div className="mt-1 sm:mt-1.5 text-[clamp(2.4rem,7.6vw,7.5rem)] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#161224]">
+              <div className="mt-1 sm:mt-2 text-[clamp(2.6rem,8.4vw,8.4rem)] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#161224]">
                 WE MAKE A
               </div>
-              <div className="mt-1 sm:mt-1.5 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.1rem,13.5vw,13.5rem)] font-black uppercase leading-[0.86] tracking-[-0.045em] text-transparent">
+              <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.25rem,14vw,14rem)] font-black uppercase leading-[0.86] tracking-[-0.045em] text-transparent">
                 DIFFERENCE
               </div>
             </motion.div>
