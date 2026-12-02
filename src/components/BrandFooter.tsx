@@ -152,7 +152,10 @@ export default function BrandFooter() {
         {/* 1. Primary Brand + Sitemap Navigation Columns */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2 space-y-3">
-            <div className="flex items-center gap-2.5">
+            <Link
+              href="/"
+              className="notranslate inline-flex items-center gap-2.5 transition-opacity hover:opacity-80"
+            >
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-[#5b21b6] via-[#d946ef] to-[#fbbf24]">
                 <svg viewBox="0 0 512 512" fill="none" className="h-5 w-5">
                   <path
@@ -164,7 +167,7 @@ export default function BrandFooter() {
                 </svg>
               </div>
               <span className="text-lg font-extrabold tracking-tight text-[#161224]">bomie.ai</span>
-            </div>
+            </Link>
             <p className="max-w-sm text-xs leading-relaxed text-slate-600">
               North America&apos;s First AI Commerce OS for Local Businesses &amp; Creators—with built-in FTC compliance and 30/40/30 Stripe Escrow.
             </p>
