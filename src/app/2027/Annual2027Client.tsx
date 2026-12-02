@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Calendar, CheckCircle2, Lock, ShieldCheck, Sparkles } from 'lucide-react';
 import { EditorialHeader } from '../../components/EditorialChrome';
 import BrandFooter from '../../components/BrandFooter';
@@ -76,11 +77,66 @@ const QUARTER_PLANS: QuarterPlan[] = [
 ];
 
 export default function Annual2027Client() {
+  const [showIntro, setShowIntro] = useState(true);
   const [activeQuarterId, setActiveQuarterId] = useState<'q1' | 'q2' | 'q3' | 'q4'>('q1');
   const activeQuarter = QUARTER_PLANS.find((q) => q.id === activeQuarterId) ?? QUARTER_PLANS[0];
 
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setShowIntro(false);
+    }, 3000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#f7f4ff] text-[#161224] selection:bg-[#161224] selection:text-[#f7f4ff]">
+      {/* Full-Screen 3s Intro Curtain: 2027, LET'S WIN */}
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            initial={{ y: 0 }}
+            exit={{ y: '-100%' }}
+            transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => setShowIntro(false)}
+            role="button"
+            tabIndex={0}
+            aria-label="Enter 2027 Annual Growth Plan"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') setShowIntro(false);
+            }}
+            className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-between overflow-hidden bg-[#f7f4ff] px-4 py-8 sm:px-10 sm:py-10 select-none"
+          >
+            {/* Soft Ambient Violet Aura */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_50%,rgba(124,58,237,0.16),rgba(247,244,255,0))]"
+            />
+
+            <div className="relative z-10 font-mono text-[11px] font-bold uppercase tracking-[0.26em] text-[#161224]/55">
+              BOMIE.AI · 2027
+            </div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
+              className="relative z-10 text-center"
+            >
+              <div className="text-[clamp(4.25rem,17vw,14.5rem)] font-black leading-[0.86] tracking-[-0.045em] text-[#161224]">
+                2027,
+              </div>
+              <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.25rem,13.5vw,11.5rem)] font-black leading-[0.9] tracking-[-0.04em] text-transparent">
+                LET&apos;S WIN
+              </div>
+            </motion.div>
+
+            <div className="relative z-10 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#161224]/45">
+              Click anywhere to enter
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       <EditorialHeader activeNav="mission" hideNav />
 
       <main>
@@ -133,17 +189,12 @@ export default function Annual2027Client() {
 
             {/* Right Editorial Manifesto Column */}
             <div className="flex flex-col justify-center px-6 py-14 sm:px-12 lg:px-16 lg:py-20">
-              <div className="mx-auto w-full max-w-lg space-y-8">
-                <div className="flex items-start gap-4">
-                  <span className="mt-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#161224]/20 bg-[#161224]/[0.04] font-mono text-[10px] text-[#161224]/70">
-                    01
-                  </span>
-                  <h2 className="text-[22px] sm:text-[26px] font-semibold leading-[1.3] tracking-[-0.015em] text-[#161224]">
-                    Why small businesses win when they plan the full year—not one post at a time.
-                  </h2>
-                </div>
+              <div className="mx-auto w-full max-w-lg space-y-7">
+                <h2 className="text-[24px] sm:text-[28px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#161224]">
+                  Why small businesses win when they plan the full year—not one post at a time.
+                </h2>
 
-                <div className="pl-10 sm:pl-12 space-y-4 text-[15px] leading-[1.7] text-[#161224]/70">
+                <div className="space-y-4 text-[15px] leading-[1.7] text-[#161224]/70">
                   <p>
                     Most local restaurants, cafes, med-spas, and boutiques lose their biggest
                     seasonal revenue simply because they are too busy serving customers to plan
@@ -157,7 +208,7 @@ export default function Annual2027Client() {
                   </p>
                 </div>
 
-                <div className="pl-10 sm:pl-12 flex flex-wrap items-center gap-3 pt-2">
+                <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
                     href="/commerce-os"
                     className="inline-flex items-center gap-2 rounded-xl bg-[#161224] px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-violet-900"
