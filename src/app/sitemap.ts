@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/', priority: 1.0, changeFrequency: 'weekly' },
     { path: '/commerce-os', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/2027', priority: 0.9, changeFrequency: 'weekly' },
+    { path: '/xmas', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/demo', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/merchant', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/creator', priority: 0.9, changeFrequency: 'weekly' },

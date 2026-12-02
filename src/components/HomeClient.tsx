@@ -620,7 +620,7 @@ export default function HomeClient() {
         <div className="relative z-50 bg-gradient-to-r from-[#161224] via-[#271745] to-[#161224] text-white border-b border-violet-400/20">
           <div className="mx-auto flex max-w-[1440px] items-center justify-center px-10 py-2 text-center text-[11px] sm:text-xs">
             <Link
-              href="/commerce-os"
+              href="/xmas"
               className="group inline-flex items-center gap-2 font-medium text-white/90 transition hover:text-white"
             >
               <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-[4px] bg-gradient-to-tr from-[#5b21b6] via-[#d946ef] to-[#fbbf24] shadow-xs">
