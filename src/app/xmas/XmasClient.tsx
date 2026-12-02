@@ -115,7 +115,10 @@ export default function XmasClient() {
               <div className="whitespace-nowrap text-[clamp(1.8rem,7.4vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.045em] text-[#161224]">
                 CHRISTMAS &amp; NEW YEAR,
               </div>
-              <div className="my-2 sm:my-3 flex items-center justify-center text-[clamp(2.1rem,6.8vw,8.2rem)] font-black uppercase leading-[0.9] tracking-[-0.03em] text-[#161224]">
+              <div
+                aria-label="WE MAKE A"
+                className="my-2 sm:my-3 flex items-center justify-center text-[clamp(2.1rem,6.8vw,8.2rem)] font-black uppercase leading-[0.9] tracking-[-0.03em] text-[#161224]"
+              >
                 {WE_MAKE_A_CHARS.map((ch, idx) => {
                   const isLast = idx === WE_MAKE_A_CHARS.length - 1;
                   if (ch === ' ') {
@@ -124,6 +127,7 @@ export default function XmasClient() {
                   return (
                     <motion.span
                       key={idx}
+                      aria-hidden="true"
                       initial={{ opacity: 0, y: 16, scale: 0.88 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       transition={{
