@@ -277,6 +277,8 @@ export default function XmasClient() {
                 <button
                   key={w.id}
                   type="button"
+                  onMouseEnter={() => setActiveWaveId(w.id)}
+                  onFocus={() => setActiveWaveId(w.id)}
                   onClick={() => setActiveWaveId(w.id)}
                   className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs font-bold transition cursor-pointer ${
                     active

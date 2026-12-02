@@ -254,6 +254,8 @@ export default function Annual2027Client() {
                 <button
                   key={q.id}
                   type="button"
+                  onMouseEnter={() => setActiveQuarterId(q.id)}
+                  onFocus={() => setActiveQuarterId(q.id)}
                   onClick={() => setActiveQuarterId(q.id)}
                   className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs font-bold transition cursor-pointer ${
                     active
