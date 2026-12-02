@@ -4,10 +4,11 @@ import HeaderBookDemo from './HeaderBookDemo';
 
 interface EditorialHeaderProps {
   activeNav?: 'mission' | 'founder' | 'research' | 'legal';
+  hideNav?: boolean;
   rightSlot?: React.ReactNode;
 }
 
-export function EditorialHeader({ activeNav, rightSlot }: EditorialHeaderProps) {
+export function EditorialHeader({ activeNav, hideNav = false, rightSlot }: EditorialHeaderProps) {
   return (
     <header className="sticky top-0 z-50 w-full bg-[#f7f4ff]/85 backdrop-blur-xl print:static print:bg-white">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 h-[74px]">
@@ -32,6 +33,7 @@ export function EditorialHeader({ activeNav, rightSlot }: EditorialHeaderProps) 
             </span>
           </Link>
 
+          {!hideNav && (
           <nav className="hidden md:flex items-center gap-7 text-[13px] text-[#161224]/62 print:hidden">
             <Link
               href="/why-bomie/stories"
@@ -64,6 +66,7 @@ export function EditorialHeader({ activeNav, rightSlot }: EditorialHeaderProps) 
               Research
             </Link>
           </nav>
+          )}
         </div>
 
         <div className="flex items-center gap-2.5 print:hidden">

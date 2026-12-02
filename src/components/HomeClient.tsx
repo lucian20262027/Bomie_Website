@@ -895,6 +895,19 @@ export default function HomeClient() {
                         </svg>
                         <span className="text-xs font-bold text-[#161224]">Las Vegas</span>
                       </Link>
+                      <Link
+                        href="/2027"
+                        onClick={() => setOpenNavMenu(null)}
+                        className="col-span-2 mt-1 flex w-full items-center justify-between rounded-xl border border-violet-200/80 bg-gradient-to-r from-violet-50 via-fuchsia-50/60 to-amber-50/60 px-3.5 py-2.5 text-left transition hover:border-violet-400"
+                      >
+                        <div className="flex items-center gap-2">
+                          <Sparkles className="h-3.5 w-3.5 shrink-0 text-violet-700" />
+                          <span className="text-xs font-bold text-violet-950">
+                            Your 2027 Strategic Plan with Bomie
+                          </span>
+                        </div>
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-violet-700" />
+                      </Link>
                     </div>
                   </motion.div>
                 )}
@@ -996,6 +1009,14 @@ export default function HomeClient() {
                       </Link>
                     ))}
                   </div>
+                  <Link
+                    href="/2027"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between rounded-xl border border-violet-200 bg-gradient-to-r from-violet-50 to-fuchsia-50/70 px-3.5 py-2.5 text-xs font-bold text-violet-950 shadow-xs"
+                  >
+                    <span>Your 2027 Strategic Plan with Bomie</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-violet-700" />
+                  </Link>
                 </div>
 
                 <div className="space-y-1.5">
@@ -1819,6 +1840,15 @@ export default function HomeClient() {
                     >
                       {isSubmittingDemo ? 'Submitting Request...' : 'Schedule My 15-Min Demo'}
                     </button>
+
+                    <Link
+                      href="/2027"
+                      onClick={() => setShowDemoModal(false)}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50/70 py-2.5 text-xs font-bold text-violet-900 transition hover:border-violet-400 hover:bg-violet-100"
+                    >
+                      <span>Join Bomie for Your 2027 Strategic Plan</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </form>
               )}

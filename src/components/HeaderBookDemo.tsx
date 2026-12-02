@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, X } from 'lucide-react';
+import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 import TurnstileWidget from './TurnstileWidget';
 
 export default function HeaderBookDemo() {
@@ -20,13 +22,26 @@ export default function HeaderBookDemo() {
   const [leadId, setLeadId] = useState('');
   const [error, setError] = useState('');
 
+  const [isMounted, setIsMounted] = useState(false);
+
   useEffect(() => {
+    setIsMounted(true);
     const onScroll = () => {
       setIsScrolled(window.scrollY > 240);
     };
+    const onOpenDemo = () => {
+      setSubmitted(false);
+      setError('');
+      setDemoTurnstileToken('');
+      setShowModal(true);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('open-bomie-demo', onOpenDemo);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('open-bomie-demo', onOpenDemo);
+    };
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -85,15 +100,17 @@ export default function HeaderBookDemo() {
         Book a Demo
       </button>
 
-      <AnimatePresence>
-        {showModal && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
-            onClick={() => setShowModal(false)}
-          >
+      {isMounted &&
+        createPortal(
+          <AnimatePresence>
+            {showModal && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+                onClick={() => setShowModal(false)}
+              >
             <motion.div
               initial={{ scale: 0.94, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -272,13 +289,24 @@ export default function HeaderBookDemo() {
                     >
                       {isSubmitting ? 'Submitting Request...' : 'Schedule My 15-Min Demo'}
                     </button>
+
+                    <Link
+                      href="/2027"
+                      onClick={() => setShowModal(false)}
+                      className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50/70 py-2.5 text-xs font-bold text-violet-900 transition hover:border-violet-400 hover:bg-violet-100"
+                    >
+                      <span>Join Bomie for Your 2027 Strategic Plan</span>
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </div>
                 </form>
               )}
             </motion.div>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+          document.body
+        )}
     </>
   );
 }

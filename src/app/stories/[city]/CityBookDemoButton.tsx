@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { CheckCircle2, X } from 'lucide-react';
+import { ArrowRight, CheckCircle2, X } from 'lucide-react';
 
 export default function CityBookDemoButton({ cityName }: { cityName: string }) {
   const [open, setOpen] = useState(false);
@@ -219,6 +219,15 @@ export default function CityBookDemoButton({ cityName }: { cityName: string }) {
                 >
                   {submitting ? 'Submitting Request...' : 'Schedule My 15-Min Demo'}
                 </button>
+
+                <Link
+                  href="/2027"
+                  onClick={() => setOpen(false)}
+                  className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-violet-200 bg-violet-50/70 py-2.5 text-xs font-bold text-violet-900 transition hover:border-violet-400 hover:bg-violet-100"
+                >
+                  <span>Join Bomie for Your 2027 Strategic Plan</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </form>
             )}
           </div>

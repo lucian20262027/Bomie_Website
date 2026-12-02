@@ -81,7 +81,7 @@ export default function Annual2027Client() {
 
   return (
     <div className="min-h-screen bg-[#f7f4ff] text-[#161224] selection:bg-[#161224] selection:text-[#f7f4ff]">
-      <EditorialHeader activeNav="mission" />
+      <EditorialHeader activeNav="mission" hideNav />
 
       <main>
         {/* SECTION 01: Ode-Style Editorial 50/50 Split Hero */}
@@ -157,7 +157,7 @@ export default function Annual2027Client() {
                   </p>
                 </div>
 
-                <div className="pl-10 sm:pl-12 flex flex-wrap items-center gap-4 pt-2">
+                <div className="pl-10 sm:pl-12 flex flex-wrap items-center gap-3 pt-2">
                   <Link
                     href="/commerce-os"
                     className="inline-flex items-center gap-2 rounded-xl bg-[#161224] px-5 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-violet-900"
@@ -171,6 +171,14 @@ export default function Annual2027Client() {
                   >
                     <span>See $0 MVP Guarantee</span>
                   </Link>
+                  <button
+                    type="button"
+                    onClick={() => window.dispatchEvent(new Event('open-bomie-demo'))}
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#d946ef] px-5 py-3 text-xs font-bold text-white shadow-md shadow-violet-600/20 transition hover:opacity-95 cursor-pointer"
+                  >
+                    <span>Join Bomie · Win 2027</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
                 </div>
               </div>
             </div>
