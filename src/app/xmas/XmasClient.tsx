@@ -62,6 +62,8 @@ const HOLIDAY_WAVES: HolidayWave[] = [
   },
 ];
 
+const WE_MAKE_A_CHARS = ['W', 'E', ' ', 'M', 'A', 'K', 'E', ' ', 'A'];
+
 export default function XmasClient() {
   const [showIntro, setShowIntro] = useState(true);
   const [activeWaveId, setActiveWaveId] = useState<'wave1' | 'wave2' | 'wave3'>('wave1');
@@ -70,10 +72,10 @@ export default function XmasClient() {
   useEffect(() => {
     window.scrollTo(0, 0);
     setShowIntro(true);
-    const timer = window.setTimeout(() => {
+    const safetyTimer = window.setTimeout(() => {
       setShowIntro(false);
-    }, 3000);
-    return () => window.clearTimeout(timer);
+    }, 4200);
+    return () => window.clearTimeout(safetyTimer);
   }, []);
 
   return (
@@ -113,8 +115,35 @@ export default function XmasClient() {
               <div className="text-[clamp(1.95rem,7.25vw,7.9rem)] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#161224]">
                 CHRISTMAS &amp; NEW YEAR,
               </div>
-              <div className="mt-1 sm:mt-2 text-[clamp(2.6rem,8.4vw,8.4rem)] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#161224]">
-                WE MAKE A
+              <div className="mt-1 sm:mt-2 flex items-center justify-center text-[clamp(2.6rem,8.4vw,8.4rem)] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#161224]">
+                {WE_MAKE_A_CHARS.map((ch, idx) => {
+                  const isLast = idx === WE_MAKE_A_CHARS.length - 1;
+                  if (ch === ' ') {
+                    return <span key={idx} className="inline-block w-[0.28em]" aria-hidden="true" />;
+                  }
+                  return (
+                    <motion.span
+                      key={idx}
+                      initial={{ opacity: 0, y: 16, scale: 0.88 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{
+                        delay: 0.35 + idx * 0.16,
+                        duration: 0.24,
+                        ease: 'easeOut',
+                      }}
+                      onAnimationComplete={
+                        isLast
+                          ? () => {
+                              window.setTimeout(() => setShowIntro(false), 550);
+                            }
+                          : undefined
+                      }
+                      className="inline-block"
+                    >
+                      {ch}
+                    </motion.span>
+                  );
+                })}
               </div>
               <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.25rem,14vw,14rem)] font-black uppercase leading-[0.86] tracking-[-0.045em] text-transparent">
                 DIFFERENCE
