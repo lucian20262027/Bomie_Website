@@ -689,41 +689,9 @@ export default function HomeClient() {
                 </svg>
               </div>
             </div>
-            <motion.div
-              key={brandBounceKey}
-              initial={brandBounceKey > 0 ? { y: 0 } : false}
-              animate={brandBounceKey > 0 ? { y: [0, -6, 0] } : undefined}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="relative flex items-center h-9 overflow-hidden bg-transparent"
-            >
-              {brandMarqueeActive ? (
-                <div
-                  className="w-[130px] sm:w-[225px] overflow-hidden bg-transparent"
-                  style={{
-                    maskImage: 'linear-gradient(90deg, transparent 0%, black 14%, black 86%, transparent 100%)',
-                    WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, black 14%, black 86%, transparent 100%)',
-                  }}
-                >
-                  <motion.span
-                    key={brandBounceKey}
-                    initial={{ x: 200, opacity: 0.2 }}
-                    animate={{ x: '-100%', opacity: 1 }}
-                    transition={{
-                      x: { duration: 12.5, ease: 'linear' },
-                      opacity: { duration: 0.25 },
-                    }}
-                    className="inline-block whitespace-nowrap text-sm sm:text-[15px] font-medium tracking-tight text-[#161224]/85"
-                  >
-                    <span className="font-bold text-violet-700">Bomie AI</span> is North America&apos;s first{' '}
-                    <span className="font-bold text-fuchsia-600">AI Commerce OS</span> for local businesses and creators
-                  </motion.span>
-                </div>
-              ) : (
-                <span className="text-xl sm:text-[26px] font-extrabold tracking-tight text-[#161224] leading-none whitespace-nowrap">
-                  bomie.ai
-                </span>
-              )}
-            </motion.div>
+            <span className="text-xl sm:text-[26px] font-extrabold tracking-tight text-[#161224] leading-none whitespace-nowrap">
+              bomie.ai
+            </span>
           </Link>
 
           {/* 2. Three Single-Line Center Dropdown Menus */}
