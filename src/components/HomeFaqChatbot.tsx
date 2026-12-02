@@ -446,14 +446,10 @@ export default function HomeFaqChatbot({
             </button>
 
             <div className="pr-5">
-              <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-violet-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
-                <span>2027 Annual Plan</span>
+              <div className="text-sm font-extrabold text-[#161224]">
+                Ready to Bomie in 2027?
               </div>
-              <div className="mt-1 text-sm font-extrabold text-[#161224]">
-                Ready to boom in 2027?
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                 Partner with Bomie AI to map out your full-year 2027 creator &amp; seasonal promo calendar — from Q1 launch to holiday peaks.
               </p>
               <a

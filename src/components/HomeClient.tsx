@@ -639,10 +639,10 @@ export default function HomeClient() {
               </span>
               <span className="font-bold text-amber-200">Christmas &amp; New Year Season:</span>
               <span className="hidden sm:inline">
-                Let your neighborhood boom your business — launch with $0 platform fee
+                Let your neighborhood Bomie your business — launch with $0 platform fee
               </span>
               <span className="sm:hidden">
-                Boom your business with $0 platform fee
+                Bomie your business with $0 platform fee
               </span>
               <ArrowRight className="h-3 w-3 shrink-0 text-amber-200 transition-transform group-hover:translate-x-0.5" />
             </Link>
