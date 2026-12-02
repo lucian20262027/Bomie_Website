@@ -1907,7 +1907,7 @@ export default function HomeClient() {
                     Magic link requested for {loginEmail}
                   </div>
                   <p className="text-xs leading-relaxed text-slate-600">
-                    If your workspace is already activated, check your inbox. Or jump straight into the interactive sandbox below:
+                    Workspace access is rolling out in Early Access waves. If your email is activated, check your inbox—or explore the live interactive sandbox below:
                   </p>
                   <Link
                     href={loginRole === 'merchant' ? '/merchant' : '/creator'}
@@ -1965,7 +1965,7 @@ export default function HomeClient() {
                     setDemoSubmitted(false);
                     setShowDemoModal(true);
                   }}
-                  className="font-semibold text-violet-300 underline hover:text-white"
+                  className="font-semibold text-violet-700 underline underline-offset-2 hover:text-violet-950"
                 >
                   Book a Demo for Early Access
                 </button>

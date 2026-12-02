@@ -26,6 +26,42 @@ const partnerRows = [
       ),
     },
     {
+      name: 'OpenAI',
+      wordmark: (
+        <span className="inline-flex items-center gap-2">
+          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5 shrink-0" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="#0F172A" strokeWidth="1.9" />
+            <path
+              d="M12 5.2L17.9 8.6V15.4L12 18.8L6.1 15.4V8.6L12 5.2Z"
+              stroke="#0F172A"
+              strokeWidth="1.6"
+              strokeLinejoin="round"
+            />
+            <circle cx="12" cy="12" r="2.2" fill="#0F172A" />
+          </svg>
+          <span className="text-[15px] font-bold tracking-tight text-slate-900">OpenAI</span>
+        </span>
+      ),
+    },
+    {
+      name: 'Claude',
+      wordmark: (
+        <span className="inline-flex items-center gap-2">
+          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5 shrink-0" aria-hidden="true">
+            <path
+              d="M12 2.5V21.5M2.5 12H21.5M5.3 5.3L18.7 18.7M18.7 5.3L5.3 18.7"
+              stroke="#D97757"
+              strokeWidth="2.1"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="text-[15px] font-semibold tracking-tight text-slate-800">Claude</span>
+        </span>
+      ),
+    },
+  ],
+  [
+    {
       name: 'Google Cloud',
       wordmark: (
         <span className="inline-flex items-center gap-2">
@@ -53,6 +89,23 @@ const partnerRows = [
             <path d="M3 2.5C12 8.2 23 8.2 32 3" stroke="#FF9900" strokeWidth="2.4" strokeLinecap="round" />
             <path d="M29 2.2L33 2.8L31.2 6.2" stroke="#FF9900" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
+        </span>
+      ),
+    },
+    {
+      name: 'Google Maps',
+      wordmark: (
+        <span className="inline-flex items-center gap-2">
+          <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5 shrink-0" aria-hidden="true">
+            <path
+              d="M12 2.5C8.1 2.5 5 5.6 5 9.5C5 14.6 12 21.5 12 21.5C12 21.5 19 14.6 19 9.5C19 5.6 15.9 2.5 12 2.5Z"
+              fill="#34A853"
+            />
+            <path d="M12 2.5C8.1 2.5 5 5.6 5 9.5C5 10.6 5.3 11.7 5.8 12.7L12 2.5Z" fill="#EA4335" />
+            <path d="M12 2.5L18.2 12.7C18.7 11.7 19 10.6 19 9.5C19 5.6 15.9 2.5 12 2.5Z" fill="#4285F4" />
+            <circle cx="12" cy="9.5" r="2.7" fill="#FFFFFF" />
+          </svg>
+          <span className="text-[15px] font-semibold tracking-tight text-slate-700">Google Maps</span>
         </span>
       ),
     },
@@ -191,6 +244,11 @@ export default function BrandFooter() {
               <li>
                 <Link href="/why-bomie/research" className="hover:text-violet-700">
                   Bomie Research
+                </Link>
+              </li>
+              <li>
+                <Link href="/security" className="hover:text-violet-700">
+                  Security &amp; Trust
                 </Link>
               </li>
               <li>

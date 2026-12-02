@@ -431,7 +431,7 @@ export default function HomeFaqChatbot({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.94 }}
             transition={{ duration: 0.25 }}
-            className="relative w-[calc(100vw-2.5rem)] max-w-[320px] rounded-2xl border border-violet-200/90 bg-white/95 p-4 shadow-2xl shadow-violet-950/15 backdrop-blur-xl"
+            className="relative w-[calc(100vw-2.5rem)] max-w-[290px] sm:max-w-[320px] rounded-2xl border border-violet-200/90 bg-white/95 p-3.5 sm:p-4 shadow-2xl shadow-violet-950/15 backdrop-blur-xl"
           >
             <button
               type="button"

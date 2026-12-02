@@ -10,7 +10,10 @@ import {
   ArrowRight,
   BarChart3,
   CheckCircle2,
+  Cpu,
   Gift,
+  Layers,
+  MapPin,
   Repeat,
   ShieldCheck,
   SlidersHorizontal,
@@ -929,6 +932,90 @@ export default function CommerceOsClient() {
                 </div>
               );
             })}
+          </div>
+        </section>
+
+        {/* Section 4: AI Matching & Multi-Agent System Architecture */}
+        <section className="space-y-6 px-4 sm:px-6 lg:px-10">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <div className="font-mono text-xs font-semibold uppercase tracking-widest text-violet-700">
+                UNDER THE HOOD · AI MATCHING &amp; MULTI-AGENT PIPELINE
+              </div>
+              <h2 className="mt-1.5 text-2xl font-extrabold tracking-tight text-[#161224] sm:text-3xl">
+                Built on Geo-Spatial Retrieval &amp; Multi-Model Orchestration
+              </h2>
+            </div>
+            <Link
+              href="/security"
+              className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-violet-700 underline underline-offset-4 hover:text-[#161224]"
+            >
+              <span>Security &amp; AI Governance</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="rounded-3xl border border-violet-200/90 bg-gradient-to-br from-[#161224] via-[#1f1638] to-[#2e1a5e] p-6 sm:p-8 text-white shadow-xl shadow-violet-950/15">
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  layer: 'L1 · GEO-SPATIAL INDEX',
+                  icon: MapPin,
+                  title: '0.5–15 mi Storefront Indexing',
+                  detail:
+                    'Google Maps radius indexing combines merchant POS category, average ticket, and slow-hour windows with creator neighborhood audience density.',
+                  stack: 'Google Maps · Geo-Hash · Vector Store',
+                },
+                {
+                  layer: 'L2 · MATCHING ENGINE',
+                  icon: Cpu,
+                  title: 'Multi-Signal Creator Re-Ranking',
+                  detail:
+                    'Scores local creators on past redemption velocity, comment sentiment, and visual style alignment—never raw vanity follower counts.',
+                  stack: 'Feature Reranker · Audience Fit Graph',
+                },
+                {
+                  layer: 'L3 · 3-AGENT PIPELINE',
+                  icon: Layers,
+                  title: 'Brief, QA & FTC Compliance Gate',
+                  detail:
+                    'Routes tasks across Gemini, OpenAI, and Claude to generate localized briefs, verify video deliverables, and audit FTC 16 CFR Part 255 disclosures.',
+                  stack: 'Gemini · OpenAI · Claude',
+                },
+                {
+                  layer: 'L4 · ESCROW STATE MACHINE',
+                  icon: ShieldCheck,
+                  title: 'Attribution & 30/40/30 Settlement',
+                  detail:
+                    'QR & tracking-link redemptions feed back into match weights while deterministic webhooks trigger Stripe 30/40/30 escrow payouts.',
+                  stack: 'Stripe Connect · Event Webhooks',
+                },
+              ].map((item) => {
+                const LayerIcon = item.icon;
+                return (
+                  <div
+                    key={item.layer}
+                    className="flex flex-col justify-between rounded-2xl border border-white/12 bg-white/[0.05] p-5 backdrop-blur-sm"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-fuchsia-300">
+                          {item.layer}
+                        </span>
+                        <LayerIcon className="h-4 w-4 text-violet-300 shrink-0" />
+                      </div>
+                      <h3 className="mt-3 text-base font-bold text-white">{item.title}</h3>
+                      <p className="mt-2 text-xs leading-relaxed text-violet-100/80">
+                        {item.detail}
+                      </p>
+                    </div>
+                    <div className="mt-4 border-t border-white/10 pt-3 font-mono text-[10px] text-violet-300/90">
+                      {item.stack}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 

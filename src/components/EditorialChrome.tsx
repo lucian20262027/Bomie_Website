@@ -89,6 +89,9 @@ export function EditorialFooter() {
           <Link href="/why-bomie/research" className="hover:text-[#161224]">
             RESEARCH
           </Link>
+          <Link href="/security" className="hover:text-[#161224]">
+            SECURITY
+          </Link>
           <Link href="/privacy" className="hover:text-[#161224]">
             PRIVACY
           </Link>
