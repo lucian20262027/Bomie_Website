@@ -82,6 +82,8 @@ export default function Annual2027Client() {
   const activeQuarter = QUARTER_PLANS.find((q) => q.id === activeQuarterId) ?? QUARTER_PLANS[0];
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+    setShowIntro(true);
     const timer = window.setTimeout(() => {
       setShowIntro(false);
     }, 3000);

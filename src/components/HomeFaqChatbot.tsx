@@ -456,13 +456,13 @@ export default function HomeFaqChatbot({
               <p className="mt-1 text-xs leading-relaxed text-slate-600">
                 Partner with Bomie AI to map out your full-year 2027 creator &amp; seasonal promo calendar — from Q1 launch to holiday peaks.
               </p>
-              <Link
+              <a
                 href="/2027"
                 className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#5b21b6] to-[#d946ef] px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:opacity-95"
               >
                 <span>Plan My 2027</span>
                 <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              </a>
             </div>
           </motion.div>
         )}

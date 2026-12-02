@@ -896,7 +896,7 @@ export default function HomeClient() {
                         </svg>
                         <span className="text-xs font-bold text-[#161224]">Las Vegas</span>
                       </Link>
-                      <Link
+                      <a
                         href="/2027"
                         onClick={() => setOpenNavMenu(null)}
                         className="col-span-2 mt-1 flex w-full items-center justify-between rounded-xl bg-gradient-to-r from-[#161224] via-[#3b0764] to-[#5b21b6] px-3.5 py-2.5 text-left text-white shadow-sm transition hover:opacity-95"
@@ -905,7 +905,7 @@ export default function HomeClient() {
                           Your 2027 Strategic Plan with Bomie
                         </span>
                         <ArrowRight className="h-3.5 w-3.5 shrink-0 text-amber-300" />
-                      </Link>
+                      </a>
                     </div>
                   </motion.div>
                 )}
@@ -1007,14 +1007,14 @@ export default function HomeClient() {
                       </Link>
                     ))}
                   </div>
-                  <Link
+                  <a
                     href="/2027"
                     onClick={() => setMobileMenuOpen(false)}
                     className="flex items-center justify-between rounded-xl bg-gradient-to-r from-[#161224] via-[#3b0764] to-[#5b21b6] px-3.5 py-2.5 text-xs font-bold text-white shadow-sm"
                   >
                     <span>Your 2027 Strategic Plan with Bomie</span>
                     <ArrowRight className="h-3.5 w-3.5 text-amber-300" />
-                  </Link>
+                  </a>
                 </div>
 
                 <div className="space-y-1.5">
