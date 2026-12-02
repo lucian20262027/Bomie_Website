@@ -110,12 +110,12 @@ export default function XmasClient() {
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.55, ease: 'easeOut' }}
-              className="relative z-10 w-full max-w-[1440px] text-center"
+              className="relative z-10 w-full text-center"
             >
-              <div className="text-[clamp(1.95rem,7.25vw,7.9rem)] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#161224]">
+              <div className="whitespace-nowrap text-[clamp(1.8rem,7.4vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.045em] text-[#161224]">
                 CHRISTMAS &amp; NEW YEAR,
               </div>
-              <div className="mt-1 sm:mt-2 flex items-center justify-center text-[clamp(2.6rem,8.4vw,8.4rem)] font-black uppercase leading-[0.9] tracking-[-0.04em] text-[#161224]">
+              <div className="mt-1 sm:mt-2 flex items-center justify-center text-[clamp(2.7rem,9.6vw,12rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#161224]">
                 {WE_MAKE_A_CHARS.map((ch, idx) => {
                   const isLast = idx === WE_MAKE_A_CHARS.length - 1;
                   if (ch === ' ') {
@@ -145,7 +145,7 @@ export default function XmasClient() {
                   );
                 })}
               </div>
-              <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.25rem,14vw,14rem)] font-black uppercase leading-[0.86] tracking-[-0.045em] text-transparent">
+              <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.3rem,14.8vw,19rem)] font-black uppercase leading-[0.84] tracking-[-0.045em] text-transparent">
                 DIFFERENCE
               </div>
             </motion.div>
