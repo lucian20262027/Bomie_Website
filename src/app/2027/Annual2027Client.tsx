@@ -106,7 +106,7 @@ export default function Annual2027Client() {
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') setShowIntro(false);
             }}
-            className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-between overflow-hidden bg-[#f7f4ff] px-4 py-8 sm:px-10 sm:py-10 select-none"
+            className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-between overflow-hidden bg-[#f7f4ff] px-2 py-8 sm:px-5 sm:py-10 select-none"
           >
             {/* Soft Ambient Violet Aura */}
             <div
@@ -124,10 +124,10 @@ export default function Annual2027Client() {
               transition={{ duration: 0.55, ease: 'easeOut' }}
               className="relative z-10 w-full text-center"
             >
-              <div className="text-[clamp(5rem,24vw,22rem)] font-black leading-[0.8] tracking-[-0.05em] text-[#161224]">
+              <div className="text-[clamp(4.8rem,23vw,21rem)] font-black leading-[0.86] tracking-[-0.05em] text-[#161224]">
                 2027,
               </div>
-              <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.6rem,18.2vw,18.5rem)] font-black leading-[0.86] tracking-[-0.045em] text-transparent">
+              <div className="mt-4 sm:mt-7 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.75rem,19.4vw,21rem)] font-black leading-[0.86] tracking-[-0.045em] text-transparent">
                 LET&apos;S WIN
               </div>
             </motion.div>

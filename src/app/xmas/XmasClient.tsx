@@ -94,7 +94,7 @@ export default function XmasClient() {
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') setShowIntro(false);
             }}
-            className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-between overflow-hidden bg-[#f7f4ff] px-4 py-8 sm:px-10 sm:py-10 select-none"
+            className="fixed inset-0 z-[100] flex cursor-pointer flex-col items-center justify-between overflow-hidden bg-[#f7f4ff] px-2 py-8 sm:px-5 sm:py-10 select-none"
           >
             {/* Soft Ambient Violet Aura */}
             <div
@@ -115,7 +115,7 @@ export default function XmasClient() {
               <div className="whitespace-nowrap text-[clamp(1.8rem,7.4vw,10.5rem)] font-black uppercase leading-[0.88] tracking-[-0.045em] text-[#161224]">
                 CHRISTMAS &amp; NEW YEAR,
               </div>
-              <div className="mt-1 sm:mt-2 flex items-center justify-center text-[clamp(2.7rem,9.6vw,12rem)] font-black uppercase leading-[0.88] tracking-[-0.04em] text-[#161224]">
+              <div className="my-2 sm:my-3 flex items-center justify-center text-[clamp(2.1rem,6.8vw,8.2rem)] font-black uppercase leading-[0.9] tracking-[-0.03em] text-[#161224]">
                 {WE_MAKE_A_CHARS.map((ch, idx) => {
                   const isLast = idx === WE_MAKE_A_CHARS.length - 1;
                   if (ch === ' ') {
@@ -145,7 +145,7 @@ export default function XmasClient() {
                   );
                 })}
               </div>
-              <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.3rem,14.8vw,19rem)] font-black uppercase leading-[0.84] tracking-[-0.045em] text-transparent">
+              <div className="mt-1 sm:mt-2 bg-gradient-to-r from-[#161224] via-[#4c1d95] to-[#7c3aed] bg-clip-text text-[clamp(3.5rem,15.8vw,21rem)] font-black uppercase leading-[0.84] tracking-[-0.045em] text-transparent">
                 DIFFERENCE
               </div>
             </motion.div>
